@@ -127,7 +127,7 @@ export function QuoteForm({
             />
           </span>
           <p className="pr-3 text-sm leading-relaxed text-charcoal">
-            Enquiring about
+            Enquiring about:
             <strong className="block font-heading text-lg leading-snug font-normal">{piece.name}</strong>
           </p>
         </div>
