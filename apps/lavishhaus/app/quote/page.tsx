@@ -43,7 +43,10 @@ export default async function QuotePage({
       <div className="bg-sand">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 py-6 sm:px-6 lg:grid-cols-3 lg:gap-10 lg:px-8 lg:py-14">
           <div className="border-t-2 border-gold bg-card p-5 sm:p-8 lg:col-span-2">
-            <QuoteForm defaultCollection={collection?.slug} piece={piece?.name} />
+            <QuoteForm
+              defaultCollection={collection?.slug}
+              piece={piece ? { name: piece.name, image: piece.images[0] } : undefined}
+            />
           </div>
           <aside className="tufted self-start border-t-2 border-gold bg-cocoa p-5 text-ivory sm:p-7">
             <h2 className="font-heading text-xl">What helps us quote</h2>

@@ -338,5 +338,23 @@ export function getPiece(collectionSlug: string, productSlug: string): PieceRef 
 
 /** Where a piece lives on the site. One place to change if that ever moves. */
 export function pieceHref({ collection, product }: PieceRef) {
-  return `/collections/${collection.categorySlug}/${collection.slug}#${product.slug}`;
+  return `/collections/${collection.categorySlug}/${collection.slug}/${product.slug}`;
+}
+
+export const pieceQuoteHref = ({ collection, product }: PieceRef) =>
+  `/quote?collection=${collection.slug}&piece=${product.slug}`;
+
+/** Same collection first, then the collections it links to, then the rest of the room. */
+export function getRelatedPieces(piece: PieceRef, limit = 8): PieceRef[] {
+  const { collection, product } = piece;
+  const rank = (other: PieceRef) => {
+    if (other.collection.slug === collection.slug) return 0;
+    const linked = collection.relatedCollectionSlugs.indexOf(other.collection.slug);
+    if (linked >= 0) return 1 + linked;
+    return other.collection.categorySlug === collection.categorySlug ? 8 : 9;
+  };
+  return allPieces
+    .filter((other) => other.product.slug !== product.slug && rank(other) < 9)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, limit);
 }

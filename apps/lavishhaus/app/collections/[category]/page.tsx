@@ -5,7 +5,7 @@ import { Hero } from "@/components/shared/hero";
 import { CollectionGrid } from "@/components/shared/collection-grid";
 import { CtaSection } from "@/components/shared/cta-section";
 import { CategoryCard } from "@/components/shared/category-card";
-import { CustomTile } from "@/components/shared/custom-tile";
+import { GridFillers } from "@/components/shared/custom-tile";
 import { GalleryLightbox } from "@/components/shared/gallery-lightbox";
 import { PieceCard } from "@/components/shared/piece-card";
 import { Rail } from "@/components/shared/rail";
@@ -88,10 +88,7 @@ export default async function CategoryPage({
               {pieces.map((piece) => (
                 <PieceCard key={piece.product.slug} piece={piece} compact />
               ))}
-              {pieces.length % 2 === 1 ? <CustomTile className="lg:hidden" /> : null}
-              {pieces.length % 3 !== 0 ? (
-                <CustomTile className={pieces.length % 3 === 1 ? "hidden lg:col-span-2 lg:flex" : "hidden lg:flex"} />
-              ) : null}
+              <GridFillers count={pieces.length} />
             </div>
           </div>
         </section>

@@ -171,3 +171,10 @@
     display: none;
   }
 }
+
+/* The sticky quote bar on phones carries its own WhatsApp button. */
+@media (width < 64rem) {
+  body[data-quote-bar] .whatsapp-fab {
+    display: none;
+  }
+}

@@ -24,7 +24,7 @@ export function WhatsappFab() {
       rel="noopener noreferrer"
       aria-label="Chat with Lavish Haus on WhatsApp (opens in a new tab)"
       className={cn(
-        "fixed right-4 bottom-4 z-40 flex size-12 items-center justify-center rounded-full bg-[#25D366] text-warm-black shadow-lg transition hover:scale-105 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:right-5 sm:bottom-5 sm:size-14",
+        "whatsapp-fab fixed right-4 bottom-4 z-40 flex size-12 items-center justify-center rounded-full bg-[#25D366] text-warm-black shadow-lg transition hover:scale-105 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:right-5 sm:bottom-5 sm:size-14",
         !scrolled && "max-lg:pointer-events-none max-lg:invisible max-lg:opacity-0"
       )}
     >
