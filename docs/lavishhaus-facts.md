@@ -45,4 +45,8 @@ commit messages) isn't a client source; it's recorded as "agency brief".
 
 | ID | Item | Status | Site decision |
 |---|---|---|---|
+| F-24 | Comfort distances in the room planner (75 cm round a bed, 81/91/112 cm behind a dining chair, 91 cm walkway, 107/122 cm beside an island) | UK Approved Document M vol. 1; NKBA Kitchen Planning Guidelines | named and linked on `/room-planner`; described as guides, not rules |
+| F-25 | Mattress sizes in the quote helper and planner (91, 107, 137, 152, 183 x 188 cm) | Standard South African retail sizes | Offered as choices, never as the size of a Lavish Haus piece |
+| F-26 | Colours, coverings and patterns in the quote helper | Patterns are seen in client photos; colours and coverings are the visitor's wish | Page says availability is confirmed with the quote |
+| F-27 | "Solid timber" in the terms page | None | **removed** (Dec 2026) |
 | F-23 | Privacy policy names Brevo (form email) and Microsoft Clarity (analytics, cookies, default input masking) | Derived from the code (`services/*`, `app/layout.tsx`), not legal advice | Disclosed on `/privacy`. Since batch 6 Clarity is opt-in (Accept/Decline banner). The client should confirm the Clarity masking settings in its dashboard and have the banner and policy wording checked for POPIA. |

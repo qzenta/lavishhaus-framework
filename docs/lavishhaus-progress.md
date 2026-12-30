@@ -30,6 +30,16 @@ Also: edit existing routes, components and inbox folders in place; never scaffol
 | 4 | P1 polish: mobile hero/pillars, privacy disclosure, reduced motion, skip link, contrast, perf (logo, hero priority, deferred Clarity) | done | see git log |
 | 5 | Verification: build, lint, routes, screenshots, a11y, perf, reduced motion; reports | done | see git log |
 | 6 | Consent banner (Clarity opt-in), fonts, lazy dialogs; Lighthouse before/after | done | `e8805e8` + docs |
+| 7 | Dec 2026 round, one pull request each: page redesign (#3), piece pages (#4), quote helper (#5), room planner (#6), motion clips (#7), speed and wording | in review | see pull requests |
+
+## December 2026 round
+
+- New routes: a page per piece under its collection, `/build-your-piece`, `/room-planner`.
+- Where things live: `lib/fit.ts` (planner sums), `lib/brief.ts` (choices carried into the quote form), `content/builder.ts`, `content/room-planner.ts`, `content/upholstery.ts`, `content/quote-notes.ts`.
+- Rebuild derived media: `node scripts/build-details.mjs` (close-ups), `node scripts/render-clips.mjs` (clips, needs FFmpeg).
+- Browser checks, local server only: `scripts/test-forms.mjs`, `test-consent.mjs`, `test-shopping.mjs`, `test-builder.mjs`, `test-planner.mjs`, `test-clips.mjs`.
+- Fonts are files in `assets/fonts`, so a build needs nothing from Google.
+- Unpublished on purpose: the "KHUNE" armchair photo (no consent on file).
 
 ## Current state
 
