@@ -1,8 +1,9 @@
-import { ListChecks, Ruler } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ListChecks, Ruler } from "lucide-react";
 
 import type { QuoteNotes as Notes } from "@/content/quote-notes";
 
-export function QuoteNotes({ notes }: { notes: Notes }) {
+export function QuoteNotes({ notes, planner }: { notes: Notes; planner?: string | null }) {
   const groups = [
     { icon: Ruler, title: "Measure first", items: notes.measure },
     { icon: ListChecks, title: "Worth telling us", items: notes.mention },
@@ -22,6 +23,15 @@ export function QuoteNotes({ notes }: { notes: Notes }) {
               </li>
             ))}
           </ul>
+          {planner && group.icon === Ruler ? (
+            <Link
+              href={planner}
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gold-muted underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              See if it fits your room
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          ) : null}
         </div>
       ))}
     </div>

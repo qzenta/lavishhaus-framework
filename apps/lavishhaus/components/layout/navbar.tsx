@@ -30,7 +30,7 @@ export function Navbar() {
 
   const collectionsIndex = primaryNav.findIndex((link) => link.href === COLLECTIONS_HREF);
   const collectionsLabel = primaryNav[collectionsIndex].label;
-  const beforeCollections = primaryNav.slice(0, collectionsIndex);
+  // The logo is the way home here; the phone menu lists Home as well.
   const afterCollections = primaryNav.slice(collectionsIndex + 1);
 
   return (
@@ -52,15 +52,6 @@ export function Navbar() {
 
         <NavigationMenu viewport={false} className="hidden xl:flex">
           <NavigationMenuList>
-            {beforeCollections.map((link) => (
-              <NavigationMenuItem key={link.href}>
-                <NavigationMenuLink asChild>
-                  <Link href={link.href} className="font-medium text-charcoal">
-                    {link.label}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
             <NavigationMenuItem>
               <NavigationMenuTrigger className="font-medium text-charcoal">
                 {collectionsLabel}

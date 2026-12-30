@@ -8,7 +8,7 @@ import { whatsappHref } from "@/lib/contact-links";
 import { cn } from "@/lib/utils";
 
 /** Pages with their own WhatsApp button beside a form, where this one would cover the controls. */
-const OWN_BUTTON = ["/quote", "/build-your-piece"];
+const OWN_BUTTON = ["/quote", "/build-your-piece", "/room-planner"];
 
 /** On phones it waits until the first screen has scrolled away, so it never sits on the opening buttons. */
 export function WhatsappFab() {

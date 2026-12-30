@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -9,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { budgetRanges } from "@/content/enquiry-options";
 import { colours, spaceTypeChoices, type BuilderType } from "@/content/builder";
+import { plannerHref } from "@/content/room-planner";
 import { BRIEF_KEY, briefLines, briefWhatsapp, emptyBrief, type Brief } from "@/lib/brief";
 import { whatsappHref } from "@/lib/contact-links";
 import { cn } from "@/lib/utils";
@@ -297,6 +299,16 @@ export function PieceBuilder({ types }: { types: BuilderType[] }) {
                       </label>
                     ))}
                 </div>
+                {plannerHref(type.collection) ? (
+                  <Link
+                    href={plannerHref(type.collection) ?? ""}
+                    target="_blank"
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-walnut underline underline-offset-4"
+                  >
+                    Not sure it fits? Try the room planner
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </Link>
+                ) : null}
               </Question>
               <Question title="Where is it for?">
                 <div className="flex flex-wrap gap-2">
