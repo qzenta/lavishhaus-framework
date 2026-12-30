@@ -36,3 +36,18 @@ export function CustomTile({ className }: { className?: string }) {
     </Link>
   );
 }
+
+/**
+ * Rounds a grid of pieces (two to a row on phones, three from lg up) off with
+ * the custom route, so no row ends in a hole.
+ */
+export function GridFillers({ count }: { count: number }) {
+  return (
+    <>
+      {count % 2 === 1 ? <CustomTile className="lg:hidden" /> : null}
+      {count % 3 !== 0 ? (
+        <CustomTile className={count % 3 === 1 ? "hidden lg:col-span-2 lg:flex" : "hidden lg:flex"} />
+      ) : null}
+    </>
+  );
+}

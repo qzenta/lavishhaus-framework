@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { visibleCategories } from "@/content/categories";
-import { collections } from "@/content/collections";
+import { allPieces, collections, pieceHref } from "@/content/collections";
 import { siteConfig } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,5 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes];
+  const pieceRoutes = allPieces.map((piece) => ({
+    url: `${siteConfig.url}${pieceHref(piece)}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...pieceRoutes];
 }

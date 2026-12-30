@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -29,6 +30,7 @@ import {
 } from "@/components/ui/select";
 import { collections } from "@/content/collections";
 import { submitQuoteRequestAction } from "@/lib/actions";
+import type { CatalogImage } from "@/types/catalog";
 import { quoteRequestSchema, type QuoteRequestValues } from "@/types/forms";
 
 const spaceTypes = ["Residential", "Commercial", "Hospitality", "Other"];
@@ -45,7 +47,7 @@ export function QuoteForm({
   piece,
 }: {
   defaultCollection?: string;
-  piece?: string;
+  piece?: { name: string; image: CatalogImage };
 }) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -61,7 +63,7 @@ export function QuoteForm({
       email: "",
       phone: "",
       collection: defaultCollection ?? "",
-      piece: piece ?? "",
+      piece: piece?.name ?? "",
       spaceType: "",
       budgetRange: "",
       message: "",
@@ -113,9 +115,22 @@ export function QuoteForm({
   return (
     <Form {...form}>
       {piece ? (
-        <p className="mb-6 border-l-2 border-walnut pl-4 text-sm text-charcoal">
-          Enquiring about: <strong className="font-medium">{piece}</strong>
-        </p>
+        <div className="mb-6 flex items-center gap-4 border-l-2 border-gold bg-clay/60">
+          <span className="relative block size-20 shrink-0 overflow-hidden">
+            <Image
+              src={piece.image.src}
+              alt=""
+              fill
+              sizes="80px"
+              style={{ objectPosition: piece.image.position }}
+              className="object-cover"
+            />
+          </span>
+          <p className="pr-3 text-sm leading-relaxed text-charcoal">
+            Enquiring about:
+            <strong className="block font-heading text-lg leading-snug font-normal">{piece.name}</strong>
+          </p>
+        </div>
       ) : null}
       <form onSubmit={form.handleSubmit(onSubmit)} className="relative space-y-5" noValidate>
         <HoneypotField value={honeypot} onChange={setHoneypot} />

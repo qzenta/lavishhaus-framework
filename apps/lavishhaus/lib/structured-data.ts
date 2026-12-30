@@ -74,7 +74,7 @@ export function collectionPageJsonLd(params: {
   description: string;
   url: string;
   image: string;
-  items: { name: string; description: string; image: string }[];
+  items: { name: string; description: string; image: string; url: string }[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -91,11 +91,37 @@ export function collectionPageJsonLd(params: {
         position: index + 1,
         item: {
           "@type": "CreativeWork",
+          url: item.url,
           name: item.name,
           description: item.description,
           image: absoluteUrl(item.image),
         },
       })),
+    },
+  };
+}
+
+/** One photographed piece. Quote-only, so no Product/Offer: that would need a price. */
+export function piecePageJsonLd(params: {
+  name: string;
+  description: string;
+  url: string;
+  images: string[];
+  collection: { name: string; url: string };
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemPage",
+    name: params.name,
+    description: params.description,
+    url: params.url,
+    primaryImageOfPage: { "@type": "ImageObject", contentUrl: absoluteUrl(params.images[0]) },
+    isPartOf: { "@type": "CollectionPage", name: params.collection.name, url: params.collection.url },
+    mainEntity: {
+      "@type": "CreativeWork",
+      name: params.name,
+      description: params.description,
+      image: params.images.map(absoluteUrl),
     },
   };
 }
