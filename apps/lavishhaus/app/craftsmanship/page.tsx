@@ -133,7 +133,7 @@ export default function CraftsmanshipPage() {
         title="Have something specific in mind?"
         description="Share a photo, a sketch or your measurements and we'll talk you through the options."
         image={catalogImage("bed-cognac-panel", "")}
-        primaryCta={{ label: "Start a Custom Enquiry", href: "/quote?collection=bespoke-commissions" }}
+        primaryCta={{ label: "Build your piece", href: "/build-your-piece" }}
         secondaryCta={{ label: "Browse Collections", href: "/collections" }}
       />
     </>

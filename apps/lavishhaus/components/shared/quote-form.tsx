@@ -28,26 +28,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { budgetRanges, spaceTypes } from "@/content/enquiry-options";
 import { collections } from "@/content/collections";
 import { submitQuoteRequestAction } from "@/lib/actions";
 import type { CatalogImage } from "@/types/catalog";
 import { quoteRequestSchema, type QuoteRequestValues } from "@/types/forms";
 
-const spaceTypes = ["Residential", "Commercial", "Hospitality", "Other"];
-const budgetRanges = [
-  "Under R50,000",
-  "R50,000 to R150,000",
-  "R150,000 to R350,000",
-  "R350,000+",
-  "Not sure yet",
-];
-
 export function QuoteForm({
   defaultCollection,
   piece,
+  start,
 }: {
   defaultCollection?: string;
   piece?: { name: string; image: CatalogImage };
+  /** Answers already given in the "build your piece" helper. */
+  start?: Partial<Pick<QuoteRequestValues, "collection" | "spaceType" | "budgetRange" | "message">>;
 }) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -62,11 +57,11 @@ export function QuoteForm({
       fullName: "",
       email: "",
       phone: "",
-      collection: defaultCollection ?? "",
+      collection: start?.collection ?? defaultCollection ?? "",
       piece: piece?.name ?? "",
-      spaceType: "",
-      budgetRange: "",
-      message: "",
+      spaceType: start?.spaceType ?? "",
+      budgetRange: start?.budgetRange ?? "",
+      message: start?.message ?? "",
       consent: false,
     },
   });

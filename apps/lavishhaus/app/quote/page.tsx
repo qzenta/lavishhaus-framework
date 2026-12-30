@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Camera, MessageCircle, Palette, Ruler } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Camera, MessageCircle, Palette, Ruler } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { CtaSection } from "@/components/shared/cta-section";
 import { PageBand } from "@/components/shared/page-band";
+import { BriefQuoteForm } from "@/components/shared/brief-quote-form";
 import { QuoteForm } from "@/components/shared/quote-form";
 import { getCollectionBySlug } from "@/content/collections";
 import { catalogImage } from "@/lib/catalog-image";
@@ -25,7 +27,7 @@ const helps = [
 export default async function QuotePage({
   searchParams,
 }: {
-  searchParams: Promise<{ collection?: string; piece?: string }>;
+  searchParams: Promise<{ collection?: string; piece?: string; brief?: string }>;
 }) {
   const params = await searchParams;
   // Only accept known slugs from the query string.
@@ -43,10 +45,14 @@ export default async function QuotePage({
       <div className="bg-sand">
         <div className="mx-auto grid max-w-7xl gap-5 px-5 py-6 sm:px-6 lg:grid-cols-3 lg:gap-10 lg:px-8 lg:py-14">
           <div className="border-t-2 border-gold bg-card p-5 sm:p-8 lg:col-span-2">
-            <QuoteForm
-              defaultCollection={collection?.slug}
-              piece={piece ? { name: piece.name, image: piece.images[0] } : undefined}
-            />
+            {params.brief === "1" ? (
+              <BriefQuoteForm />
+            ) : (
+              <QuoteForm
+                defaultCollection={collection?.slug}
+                piece={piece ? { name: piece.name, image: piece.images[0] } : undefined}
+              />
+            )}
           </div>
           <aside className="tufted self-start border-t-2 border-gold bg-cocoa p-5 text-ivory sm:p-7">
             <h2 className="font-heading text-xl">What helps us quote</h2>
@@ -60,10 +66,16 @@ export default async function QuotePage({
                 </li>
               ))}
             </ul>
+            <Button asChild className="mt-6 h-12 w-full rounded-none bg-gold text-warm-black hover:bg-gold-muted">
+              <Link href="/build-your-piece">
+                Build your piece step by step
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
             <Button
               asChild
               variant="outline"
-              className="mt-6 h-12 w-full rounded-none border-ivory/50 bg-transparent text-ivory hover:bg-ivory/10 hover:text-ivory"
+              className="mt-3 h-12 w-full rounded-none border-ivory/50 bg-transparent text-ivory hover:bg-ivory/10 hover:text-ivory"
             >
               <a
                 href={whatsappHref(

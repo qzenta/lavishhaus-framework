@@ -152,7 +152,7 @@ export default function HomePage() {
                 asChild
                 className="h-12 rounded-none bg-gold px-6 text-warm-black hover:bg-gold-muted"
               >
-                <Link href="/quote?collection=bespoke-commissions">Start a custom enquiry</Link>
+                <Link href="/build-your-piece">Build your piece</Link>
               </Button>
               <Button
                 asChild

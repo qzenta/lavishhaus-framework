@@ -1,13 +1,18 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { whatsappHref } from "@/lib/contact-links";
 import { cn } from "@/lib/utils";
 
+/** Pages with their own WhatsApp button beside a form, where this one would cover the controls. */
+const OWN_BUTTON = ["/quote", "/build-your-piece"];
+
 /** On phones it waits until the first screen has scrolled away, so it never sits on the opening buttons. */
 export function WhatsappFab() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -16,6 +21,8 @@ export function WhatsappFab() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  if (OWN_BUTTON.includes(pathname)) return null;
 
   return (
     <a

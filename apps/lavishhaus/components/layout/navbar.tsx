@@ -50,7 +50,7 @@ export function Navbar() {
           />
         </Link>
 
-        <NavigationMenu viewport={false} className="hidden lg:flex">
+        <NavigationMenu viewport={false} className="hidden xl:flex">
           <NavigationMenuList>
             {beforeCollections.map((link) => (
               <NavigationMenuItem key={link.href}>
@@ -98,7 +98,7 @@ export function Navbar() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <Button asChild variant="ghost" size="sm">
             <a
               href={`https://wa.me/${siteConfig.contact.whatsapp}`}
@@ -125,7 +125,7 @@ export function Navbar() {
           aria-label="Open menu"
           aria-haspopup="dialog"
           aria-expanded={mobileOpen}
-          className="-mr-2 size-11 rounded-none lg:hidden"
+          className="-mr-2 size-11 rounded-none xl:hidden"
           onClick={() => {
             setMenuRequested(true);
             setMobileOpen(true);
