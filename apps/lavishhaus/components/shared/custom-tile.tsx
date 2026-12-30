@@ -11,7 +11,7 @@ const background = catalogImage("tv-led-01", "");
 export function CustomTile({ className }: { className?: string }) {
   return (
     <Link
-      href="/quote?collection=bespoke-commissions"
+      href="/build-your-piece"
       className={cn(
         "group relative flex h-full flex-col justify-end overflow-hidden border-b-2 border-gold bg-cocoa p-4 text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:p-6",
         className
@@ -30,7 +30,7 @@ export function CustomTile({ className }: { className?: string }) {
       <span className="relative font-heading text-lg leading-snug sm:text-2xl">Something made for your space</span>
       <span className="relative mt-1.5 text-sm leading-relaxed text-ivory/80">Send a photo, a sketch or your measurements.</span>
       <span className="relative mt-3 flex items-center gap-1.5 text-sm font-medium text-gold-muted">
-        Custom enquiry
+        Build your piece
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
       </span>
     </Link>

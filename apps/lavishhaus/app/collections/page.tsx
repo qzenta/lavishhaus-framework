@@ -80,7 +80,7 @@ export default function CollectionsPage() {
         title="Don't see it here?"
         description="Send a photo, a sketch or your measurements and we'll talk you through the options."
         image={catalogImage("tv-marble-01", "")}
-        primaryCta={{ label: "Start a custom enquiry", href: "/quote?collection=bespoke-commissions" }}
+        primaryCta={{ label: "Build your piece", href: "/build-your-piece" }}
         secondaryCta={{ label: "Contact Us", href: "/contact" }}
       />
     </>

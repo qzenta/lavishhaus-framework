@@ -24,6 +24,7 @@ export const COLLECTIONS_HREF = "/collections";
 export const primaryNav: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Collections", href: COLLECTIONS_HREF },
+  { label: "Build your piece", href: "/build-your-piece" },
   { label: "Craftsmanship", href: "/craftsmanship" },
   { label: "Showroom", href: "/showroom" },
   { label: "About", href: "/about" },
@@ -40,6 +41,7 @@ export const footerNav = {
     { label: "Craftsmanship", href: "/craftsmanship" },
     { label: "Showroom", href: "/showroom" },
     { label: "FAQs", href: "/faqs" },
+    { label: "Build your piece", href: "/build-your-piece" },
     { label: "Request a Quote", href: "/quote" },
     { label: "Contact", href: "/contact" },
   ],
