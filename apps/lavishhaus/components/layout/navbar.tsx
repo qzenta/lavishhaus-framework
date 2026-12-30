@@ -9,19 +9,15 @@ import { Menu, MessageCircle } from "lucide-react";
 import { COLLECTIONS_HREF, collectionCategories, primaryNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
+import { CollectionsMenu } from "@/components/layout/collections-menu";
 
 // The mobile menu (Radix Dialog) is only downloaded when it's first opened.
 const MobileMenu = dynamic(() => import("./mobile-menu").then((m) => m.MobileMenu), {
   ssr: false,
 });
+
+const navItem =
+  "flex min-h-10 items-center px-2.5 text-sm font-medium text-charcoal hover:bg-sand focus-visible:outline-2 focus-visible:outline-gold";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -50,44 +46,20 @@ export function Navbar() {
           />
         </Link>
 
-        <NavigationMenu viewport={false} className="hidden xl:flex">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger className="font-medium text-charcoal">
-                {collectionsLabel}
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[560px] grid-cols-2 gap-1 p-2">
-                  {collectionCategories.map((category) => (
-                    <li key={category.slug}>
-                      <NavigationMenuLink asChild>
-                        <Link href={`/collections/${category.slug}`}>
-                          <div className="flex flex-col gap-0.5">
-                            <span className="font-heading text-base text-charcoal">
-                              {category.label}
-                            </span>
-                            <span className="text-xs text-muted-foreground">
-                              {category.description}
-                            </span>
-                          </div>
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-1">
+            <li className="relative">
+              <CollectionsMenu label={collectionsLabel} categories={collectionCategories} />
+            </li>
             {afterCollections.map((link) => (
-              <NavigationMenuItem key={link.href}>
-                <NavigationMenuLink asChild>
-                  <Link href={link.href} className="font-medium text-charcoal">
-                    {link.label}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
+              <li key={link.href}>
+                <Link href={link.href} className={navItem}>
+                  {link.label}
+                </Link>
+              </li>
             ))}
-          </NavigationMenuList>
-        </NavigationMenu>
+          </ul>
+        </nav>
 
         <div className="hidden items-center gap-3 xl:flex">
           <Button asChild variant="ghost" size="sm">

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage name="Privacy Policy" href="/privacy" updated="October 2026">
+    <LegalPage name="Privacy Policy" href="/privacy" updated="December 2026">
       <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">Information We Collect</h2>
           <p className="mt-3 text-muted-foreground">
@@ -38,6 +38,11 @@ export default function PrivacyPolicyPage() {
             and maintain our business records. If you contact us on WhatsApp, that conversation
             is handled through WhatsApp under its own terms.
           </p>
+          <p className="mt-3 text-muted-foreground">
+            What you enter in <strong>Build your piece</strong> and the <strong>Room planner</strong>{" "}
+            stays in your browser. We only receive it if you send the quote form or a WhatsApp
+            message.
+          </p>
         </section>
       <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 id="analytics" className="scroll-mt-24 font-heading text-xl text-charcoal">
@@ -58,6 +63,10 @@ export default function PrivacyPolicyPage() {
             <strong>Cookie settings</strong> at the bottom of every page. We don&apos;t use
             advertising cookies.
           </p>
+          <p className="mt-3 text-muted-foreground">
+            The map on our showroom page comes from Google, which receives your IP address and
+            may set its own cookies when that page loads the map.
+          </p>
         </section>
       <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">Your Rights</h2>
@@ -67,6 +76,16 @@ export default function PrivacyPolicyPage() {
             contacting us at{" "}
             <a href={`mailto:${siteConfig.contact.email}`} className="text-walnut underline underline-offset-4 hover:text-charcoal">
               {siteConfig.contact.email}
+            </a>
+            . If you are unhappy with how we handled it, you may complain to the{" "}
+            <a
+              href="https://inforegulator.org.za/complaints/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-walnut underline underline-offset-4 hover:text-charcoal"
+            >
+              Information Regulator
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             .
           </p>

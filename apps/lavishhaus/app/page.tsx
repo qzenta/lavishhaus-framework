@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Ruler } from "lucide-react";
 
@@ -9,6 +8,7 @@ import { CategoryCard } from "@/components/shared/category-card";
 import { PieceCard } from "@/components/shared/piece-card";
 import { ProcessTimeline } from "@/components/shared/process-timeline";
 import { BrandPillars } from "@/components/shared/brand-pillars";
+import { MotionClip } from "@/components/shared/motion-clip";
 import { CtaSection } from "@/components/shared/cta-section";
 import { Rail } from "@/components/shared/rail";
 import { StyleTile } from "@/components/shared/style-tile";
@@ -53,11 +53,6 @@ const slides: HeroSlide[] = resolve(slidePieces).map((piece) => ({
   label: piece.product.name,
   href: pieceHref(piece),
 }));
-
-const bespokeImage = catalogImage(
-  "tv-led-01",
-  "Built-in light grey TV wall unit with LED-lit floating shelves and a glass display cabinet"
-);
 
 export default function HomePage() {
   const bespoke = getCollectionBySlug("bespoke-commissions");
@@ -132,16 +127,10 @@ export default function HomePage() {
 
       {bespoke ? (
         <section className="bg-warm-black lg:grid lg:grid-cols-2">
-          <div className="relative aspect-4/3 overflow-hidden bg-cocoa sm:aspect-video lg:aspect-auto lg:min-h-[520px]">
-            <Image
-              src={bespokeImage.src}
-              alt={bespokeImage.alt}
-              fill
-              placeholder="blur"
-              blurDataURL={bespokeImage.blurDataURL}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              style={{ objectPosition: bespokeImage.position }}
-              className="object-cover"
+          <div className="relative aspect-4/3 overflow-hidden bg-cocoa lg:aspect-auto lg:min-h-[520px]">
+            <MotionClip
+              name="tv-wall"
+              description="A moving look at one TV wall: the marble-effect panel, the lit display cabinet, the fluting and the wall-mounted console"
             />
           </div>
           <div className="fluted flex flex-col justify-center border-t-2 border-gold/60 px-5 py-9 sm:px-6 lg:border-t-0 lg:border-l-2 lg:px-14 lg:py-16">

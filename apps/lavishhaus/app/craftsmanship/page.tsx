@@ -4,6 +4,7 @@ import { MessageSquare, PencilRuler, Ruler, Truck } from "lucide-react";
 
 import { Hero } from "@/components/shared/hero";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { MotionClip } from "@/components/shared/motion-clip";
 import { CtaSection } from "@/components/shared/cta-section";
 import { StyleTile } from "@/components/shared/style-tile";
 import { upholsteryStyles } from "@/content/upholstery";
@@ -90,12 +91,20 @@ export default function CraftsmanshipPage() {
 
       <section className="tufted border-t-2 border-gold/60 bg-cocoa">
         <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-16">
-          <SectionHeading
-            tone="dark"
-            eyebrow="In the detail"
-            title="The patterns, close up"
-            description="Upholstery and finishes you'll see across the range, each cut from a photo of a real piece."
-          />
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-14">
+            <div className="relative -mx-5 aspect-4/3 overflow-hidden bg-warm-black sm:mx-0 lg:order-2">
+              <MotionClip
+                name="patterns"
+                description="A moving look at four headboards, from the stitching to the full board: diamond panels, faceted, chevron and horizontal channels"
+              />
+            </div>
+            <SectionHeading
+              tone="dark"
+              eyebrow="In the detail"
+              title="The patterns, close up"
+              description="Upholstery and finishes you'll see across the range, each cut from a photo of a real piece."
+            />
+          </div>
           <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 lg:grid-cols-5">
             {upholsteryStyles.map((style) => (
               <li key={style.slug}>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/navbar";
@@ -11,17 +11,20 @@ import { organizationJsonLd, localBusinessJsonLd } from "@/lib/structured-data";
 // Headings use a single weight, so ship one static Playfair file. Inter stays
 // variable (smaller than three static weights) and isn't preloaded, so it
 // doesn't compete with the hero image; the metric-matched fallback avoids CLS.
-const playfairDisplay = Playfair_Display({
+const playfairDisplay = localFont({
+  src: "../assets/fonts/playfair-display-400-latin.woff2",
   variable: "--font-heading",
-  subsets: ["latin"],
   weight: "400",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "../assets/fonts/inter-variable-latin.woff2",
   variable: "--font-body",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
+  adjustFontFallback: "Arial",
   preload: false,
 });
 

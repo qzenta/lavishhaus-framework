@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage name="Terms of Service" href="/terms" updated="August 2026">
+    <LegalPage name="Terms of Service" href="/terms" updated="December 2026">
       <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">Use of This Website</h2>
           <p className="mt-3 text-muted-foreground">
@@ -40,8 +40,8 @@ export default function TermsPage() {
       <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">Limitation of Liability</h2>
           <p className="mt-3 text-muted-foreground">
-            While we make every effort to represent our products accurately, materials such as
-            solid timber may vary naturally in grain and colour. {siteConfig.name} is not liable
+            While we make every effort to represent our products accurately, materials may
+            vary naturally in grain and colour. {siteConfig.name} is not liable
             for minor variations between photography and delivered pieces.
           </p>
         </section>
