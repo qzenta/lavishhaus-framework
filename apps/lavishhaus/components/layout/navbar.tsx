@@ -34,19 +34,19 @@ export function Navbar() {
   const afterCollections = primaryNav.slice(collectionsIndex + 1);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-gold/50 bg-card">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="flex items-center"
           aria-label={`${siteConfig.name} home`}
         >
           <Image
-            src="/images/logo.png"
+            src="/images/logo-dark.png"
             alt={siteConfig.name}
-            width={150}
-            height={64}
-            className="h-14 w-auto lg:h-16"
+            width={139}
+            height={56}
+            className="h-14 w-auto"
           />
         </Link>
 
@@ -125,13 +125,13 @@ export function Navbar() {
           aria-label="Open menu"
           aria-haspopup="dialog"
           aria-expanded={mobileOpen}
-          className="lg:hidden"
+          className="-mr-2 size-11 rounded-none lg:hidden"
           onClick={() => {
             setMenuRequested(true);
             setMobileOpen(true);
           }}
         >
-          <Menu className="size-5" aria-hidden="true" />
+          <Menu className="size-6" aria-hidden="true" />
         </Button>
         {menuRequested ? (
           <MobileMenu

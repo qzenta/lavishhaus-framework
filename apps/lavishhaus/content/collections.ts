@@ -4,7 +4,7 @@ import type { Collection, Product } from "@/types/catalog";
 /**
  * Every piece here is one photographed by the client (see
  * docs/lavishhaus-assets.md). Descriptions state only what is visible in the
- * photos — no dimensions, lead times, guarantees or certified materials until
+ * photos: no dimensions, lead times, guarantees or certified materials until
  * the client confirms them (docs/lavishhaus-facts.md).
  *
  * Retired slugs (Aurelia, Marchetti, Linden, ...) redirect in next.config.ts.
@@ -123,7 +123,7 @@ export const collections: Collection[] = [
     name: "Upholstered Beds",
     tagline: "Statement headboards in a range of styles.",
     description:
-      "Beds defined by their headboards — faceted, diamond-tufted, channelled and panelled — in a range of colours and coverings.",
+      "Beds defined by their headboards (faceted, diamond-tufted, channelled and panelled) in a range of colours and coverings.",
     heroImage: catalogImage("bed-navy-channel-wall", "Navy upholstered bed against a full-width ivory channel-tufted wall panel"),
     products: [
       product({
@@ -319,4 +319,24 @@ export function getRelatedCollections(collection: Collection) {
   return collection.relatedCollectionSlugs
     .map((slug) => getCollectionBySlug(slug))
     .filter((c): c is Collection => Boolean(c));
+}
+
+export interface PieceRef {
+  collection: Collection;
+  product: Product;
+}
+
+export const allPieces: PieceRef[] = collections.flatMap((collection) =>
+  collection.products.map((product) => ({ collection, product }))
+);
+
+export function getPiece(collectionSlug: string, productSlug: string): PieceRef | undefined {
+  return allPieces.find(
+    ({ collection, product }) => collection.slug === collectionSlug && product.slug === productSlug
+  );
+}
+
+/** Where a piece lives on the site. One place to change if that ever moves. */
+export function pieceHref({ collection, product }: PieceRef) {
+  return `/collections/${collection.categorySlug}/${collection.slug}#${product.slug}`;
 }

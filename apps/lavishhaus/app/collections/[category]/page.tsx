@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
 import { Hero } from "@/components/shared/hero";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { CollectionGrid } from "@/components/shared/collection-grid";
 import { CtaSection } from "@/components/shared/cta-section";
-import { categories, getCategoryBySlug } from "@/content/categories";
-import { getCollectionsByCategory } from "@/content/collections";
+import { CategoryCard } from "@/components/shared/category-card";
+import { CustomTile } from "@/components/shared/custom-tile";
+import { GalleryLightbox } from "@/components/shared/gallery-lightbox";
+import { PieceCard } from "@/components/shared/piece-card";
+import { Rail } from "@/components/shared/rail";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { categories, getCategoryBySlug, visibleCategories } from "@/content/categories";
+import { allPieces, getCollectionsByCategory } from "@/content/collections";
 import { siteConfig } from "@/config/site";
 
 export function generateStaticParams() {
@@ -50,46 +53,87 @@ export default async function CategoryPage({
   if (!category) notFound();
 
   const collectionsInCategory = getCollectionsByCategory(category.slug);
+  const pieces = allPieces.filter(({ collection }) => collection.categorySlug === category.slug);
+  const only = collectionsInCategory.length === 1 ? collectionsInCategory[0] : undefined;
+  const otherRooms = visibleCategories.filter((c) => c.slug !== category.slug);
 
   return (
     <div>
       <Hero
-        size="compact"
         title={category.name}
         description={category.description}
         image={category.heroImage}
+        breadcrumbs={[
+          { name: "Collections", href: "/collections" },
+          { name: category.name, href: `/collections/${category.slug}` },
+        ]}
       />
 
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <Breadcrumbs
-          items={[
-            { name: "Collections", href: "/collections" },
-            { name: category.name, href: `/collections/${category.slug}` },
-          ]}
-        />
-        <div className="mt-10">
-          {collectionsInCategory.length > 0 ? (
+      {collectionsInCategory.length > 1 ? (
+        <section className="bg-sand">
+          <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8 lg:py-14">
             <CollectionGrid collections={collectionsInCategory} />
-          ) : (
-            <div className="max-w-xl border border-border bg-card p-8">
-              <p className="leading-relaxed text-muted-foreground">{category.description}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild className="rounded-none bg-charcoal px-6 py-5 text-ivory hover:bg-warm-black">
-                  <Link href="/quote">Request a Quote</Link>
-                </Button>
-                <Button asChild variant="outline" className="rounded-none px-6 py-5">
-                  <Link href="/collections">Browse all collections</Link>
-                </Button>
-              </div>
+          </div>
+        </section>
+      ) : null}
+
+      {pieces.length > 0 ? (
+        <section className="border-t-2 border-gold/60 bg-clay">
+          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-16">
+            <SectionHeading
+              eyebrow={only ? only.name : "Every piece"}
+              title={only ? only.tagline : `For your ${category.name.toLowerCase()}`}
+            />
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+              {pieces.map((piece) => (
+                <PieceCard key={piece.product.slug} piece={piece} compact />
+              ))}
+              {pieces.length % 2 === 1 ? <CustomTile className="lg:hidden" /> : null}
+              {pieces.length % 3 !== 0 ? (
+                <CustomTile className={pieces.length % 3 === 1 ? "hidden lg:col-span-2 lg:flex" : "hidden lg:flex"} />
+              ) : null}
             </div>
-          )}
+          </div>
+        </section>
+      ) : null}
+
+      {only && only.products.length === 0 ? (
+        <section className="bg-clay">
+          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-16">
+            <SectionHeading eyebrow={only.name} title={only.tagline} description={only.description} />
+            <div className="mt-6">
+              <GalleryLightbox images={only.gallery} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="bg-sand">
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <SectionHeading eyebrow="Keep browsing" title="Other rooms" />
+          <Rail label="Other rooms" className="mt-6">
+            {otherRooms.map((room) => (
+              <li key={room.slug} className="w-[44%] shrink-0 snap-start sm:w-60">
+                <CategoryCard category={room} />
+              </li>
+            ))}
+          </Rail>
         </div>
-      </div>
+      </section>
 
       <CtaSection
-        title={`Considering a piece for your ${category.name.toLowerCase()}?`}
+        title={
+          category.slug === "custom-furniture"
+            ? "Have something in mind?"
+            : `Considering a piece for your ${category.name.toLowerCase()}?`
+        }
         description="Tell us what you have in mind and we'll be in touch to discuss sizes, finishes and a no-obligation quote."
-        primaryCta={{ label: "Request a Quote", href: "/quote" }}
+        image={category.heroImage}
+        primaryCta={{
+          label: "Request a Quote",
+          href: only ? `/quote?collection=${only.slug}` : "/quote",
+        }}
+        secondaryCta={{ label: "Contact Us", href: "/contact" }}
       />
     </div>
   );

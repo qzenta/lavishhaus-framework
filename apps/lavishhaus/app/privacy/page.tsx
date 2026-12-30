@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { LegalPage } from "@/components/shared/legal-page";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -12,13 +12,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 lg:px-8">
-      <Breadcrumbs items={[{ name: "Privacy Policy", href: "/privacy" }]} />
-      <h1 className="mt-6 font-heading text-4xl text-charcoal">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Last updated: October 2026</p>
-
-      <div className="mt-10 space-y-8 leading-relaxed text-charcoal">
-        <section>
+    <LegalPage name="Privacy Policy" href="/privacy" updated="October 2026">
+      <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">Information We Collect</h2>
           <p className="mt-3 text-muted-foreground">
             When you submit a quote request or contact form, we collect your name, email
@@ -27,7 +22,7 @@ export default function PrivacyPolicyPage() {
             payments online.
           </p>
         </section>
-        <section>
+      <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">How We Use Your Information</h2>
           <p className="mt-3 text-muted-foreground">
             We use the information you provide to respond to quote requests and enquiries, and
@@ -35,7 +30,7 @@ export default function PrivacyPolicyPage() {
             to third parties.
           </p>
         </section>
-        <section>
+      <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">Data Storage &amp; Security</h2>
           <p className="mt-3 text-muted-foreground">
             Form submissions are sent to our team by email through Brevo, a transactional
@@ -44,7 +39,7 @@ export default function PrivacyPolicyPage() {
             is handled through WhatsApp under its own terms.
           </p>
         </section>
-        <section>
+      <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 id="analytics" className="scroll-mt-24 font-heading text-xl text-charcoal">
             Analytics and cookies
           </h2>
@@ -64,7 +59,7 @@ export default function PrivacyPolicyPage() {
             advertising cookies.
           </p>
         </section>
-        <section>
+      <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">Your Rights</h2>
           <p className="mt-3 text-muted-foreground">
             Under the Protection of Personal Information Act (POPIA), you may request access
@@ -76,7 +71,7 @@ export default function PrivacyPolicyPage() {
             .
           </p>
         </section>
-        <section>
+      <section className="border-l-2 border-gold bg-card p-5 sm:p-7">
           <h2 className="font-heading text-xl text-charcoal">Contact Us</h2>
           <p className="mt-3 text-muted-foreground">
             Questions about this policy can be directed to{" "}
@@ -86,7 +81,6 @@ export default function PrivacyPolicyPage() {
             .
           </p>
         </section>
-      </div>
-    </div>
+    </LegalPage>
   );
 }

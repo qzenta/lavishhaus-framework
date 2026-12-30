@@ -62,7 +62,7 @@ export function ContactForm() {
         ref={(el) => el?.focus()}
         tabIndex={-1}
         role="status"
-        className="flex flex-col items-center gap-4 border border-border bg-card p-10 text-center outline-none"
+        className="flex flex-col items-center gap-4 border-t-2 border-gold bg-ivory p-8 text-center outline-none"
       >
         <CheckCircle2 className="size-10 text-walnut" aria-hidden="true" />
         <h2 className="font-heading text-2xl text-charcoal">Message sent</h2>
@@ -78,9 +78,9 @@ export function ContactForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="relative space-y-6" noValidate>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="relative space-y-5" noValidate>
         <HoneypotField value={honeypot} onChange={setHoneypot} />
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="fullName"
@@ -151,7 +151,7 @@ export function ContactForm() {
           type="submit"
           size="lg"
           disabled={form.formState.isSubmitting}
-          className="w-full rounded-none bg-charcoal py-6 text-ivory hover:bg-warm-black sm:w-auto"
+          className="w-full h-12 rounded-none bg-charcoal px-8 text-ivory hover:bg-warm-black sm:w-auto"
         >
           {form.formState.isSubmitting ? "Sending..." : "Send Message"}
         </Button>

@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { MessageCircle, Phone } from "lucide-react";
 
 import { Hero } from "@/components/shared/hero";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { GalleryLightbox } from "@/components/shared/gallery-lightbox";
 import { CollectionGrid } from "@/components/shared/collection-grid";
+import { SectionHeading } from "@/components/shared/section-heading";
 import { CtaSection } from "@/components/shared/cta-section";
 import { getCategoryBySlug } from "@/content/categories";
 import {
@@ -16,6 +16,7 @@ import {
   getRelatedCollections,
 } from "@/content/collections";
 import { siteConfig } from "@/config/site";
+import { telHref, whatsappHref } from "@/lib/contact-links";
 import { collectionPageJsonLd } from "@/lib/structured-data";
 
 export function generateStaticParams() {
@@ -46,9 +47,6 @@ export async function generateMetadata({
     },
   };
 }
-
-const whatsappHref = (text: string) =>
-  `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export default async function CollectionDetailPage({
   params,
@@ -90,23 +88,20 @@ export default async function CollectionDetailPage({
       />
 
       <Hero
-        size="compact"
         eyebrow={category.name}
         title={collection.name}
         description={collection.tagline}
         image={collection.heroImage}
+        breadcrumbs={[
+          { name: "Collections", href: "/collections" },
+          { name: category.name, href: `/collections/${category.slug}` },
+          { name: collection.name, href: path },
+        ]}
       />
 
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
-        <Breadcrumbs
-          items={[
-            { name: "Collections", href: "/collections" },
-            { name: category.name, href: `/collections/${category.slug}` },
-            { name: collection.name, href: path },
-          ]}
-        />
-
-        <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-16">
+      <div className="bg-sand">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8 lg:py-14">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-12">
           <div className="lg:col-span-2">
             <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
               {collection.description}
@@ -114,22 +109,22 @@ export default async function CollectionDetailPage({
 
             {collection.products.length > 0 ? (
               <>
-                <h2 className="mt-14 font-heading text-2xl text-charcoal">
+                <h2 className="mt-8 font-heading text-2xl text-charcoal">
                   Pieces in this collection
                 </h2>
-                <ul className="mt-8 space-y-14">
+                <ul className="mt-5 space-y-5">
                   {collection.products.map((product) => (
                     <li
                       key={product.slug}
                       id={product.slug}
-                      className="grid scroll-mt-28 grid-cols-1 gap-6 border-t border-border pt-10 sm:grid-cols-2 sm:gap-10"
+                      className="grid scroll-mt-24 grid-cols-1 border-t-2 border-gold bg-card sm:grid-cols-2"
                     >
                       <GalleryLightbox
                         images={product.images}
                         layout="feature"
                         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                       />
-                      <div className="sm:pt-2">
+                      <div className="p-5 sm:p-7">
                         <h3 className="font-heading text-2xl text-charcoal">{product.name}</h3>
                         <p className="mt-3 leading-relaxed text-muted-foreground">
                           {product.shortDescription}
@@ -146,14 +141,16 @@ export default async function CollectionDetailPage({
                             ))}
                           </dl>
                         ) : null}
-                        <div className="mt-6 flex flex-wrap gap-3">
+                        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-1 xl:grid-cols-2">
                           <Button
                             asChild
-                            className="rounded-none bg-charcoal px-5 py-5 text-ivory hover:bg-warm-black"
+                            className="h-12 rounded-none bg-charcoal px-3 text-ivory hover:bg-warm-black"
                           >
-                            <Link href={`${quoteHref}&piece=${product.slug}`}>Request a Quote</Link>
+                            <Link href={`${quoteHref}&piece=${product.slug}`}>
+                              Get a quote<span className="sr-only"> for the {product.name}</span>
+                            </Link>
                           </Button>
-                          <Button asChild variant="outline" className="rounded-none px-5 py-5">
+                          <Button asChild variant="outline" className="h-12 rounded-none border-charcoal/40 bg-transparent px-3">
                             <a
                               href={whatsappHref(
                                 `Hi Lavish Haus, I'd like to ask about the ${product.name} (${url}#${product.slug}).`
@@ -162,7 +159,7 @@ export default async function CollectionDetailPage({
                               rel="noopener noreferrer"
                             >
                               <MessageCircle className="size-4" aria-hidden="true" />
-                              Ask on WhatsApp
+                              WhatsApp
                               <span className="sr-only"> (opens in a new tab)</span>
                             </a>
                           </Button>
@@ -174,7 +171,7 @@ export default async function CollectionDetailPage({
               </>
             ) : (
               <>
-                <h2 className="mt-14 font-heading text-2xl text-charcoal">Gallery</h2>
+                <h2 className="mt-8 font-heading text-2xl text-charcoal">Gallery</h2>
                 <div className="mt-6">
                   <GalleryLightbox images={collection.gallery} />
                 </div>
@@ -183,20 +180,20 @@ export default async function CollectionDetailPage({
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="border border-border bg-card p-6">
-              <h2 className="font-heading text-lg text-charcoal">Enquire about this collection</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <div className="tufted border-t-2 border-gold bg-cocoa p-6">
+              <h2 className="font-heading text-xl text-ivory">Enquire about this collection</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ivory/85">
                 Pricing depends on size, covering and finish. Send us a quote request and
                 we&apos;ll be in touch to talk it through.
               </p>
               <div className="mt-5 flex flex-col gap-3">
                 <Button
                   asChild
-                  className="w-full rounded-none bg-charcoal py-5 text-ivory hover:bg-warm-black"
+                  className="h-12 w-full rounded-none bg-gold text-warm-black hover:bg-gold-muted"
                 >
                   <Link href={quoteHref}>Request a Quote</Link>
                 </Button>
-                <Button asChild variant="outline" className="w-full rounded-none py-5">
+                <Button asChild variant="outline" className="h-12 w-full rounded-none border-ivory/50 bg-transparent text-ivory hover:bg-ivory/10 hover:text-ivory">
                   <a
                     href={whatsappHref(`Hi Lavish Haus, I'd like to enquire about ${collection.name} (${url}).`)}
                     target="_blank"
@@ -208,8 +205,8 @@ export default async function CollectionDetailPage({
                   </a>
                 </Button>
                 <a
-                  href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                  className="inline-flex items-center justify-center gap-2 py-2 text-sm text-charcoal underline-offset-4 hover:underline"
+                  href={telHref}
+                  className="inline-flex items-center justify-center gap-2 py-2 text-sm text-ivory underline-offset-4 hover:underline"
                 >
                   <Phone className="size-4" aria-hidden="true" />
                   {siteConfig.contact.phone}
@@ -251,15 +248,19 @@ export default async function CollectionDetailPage({
           </aside>
         </div>
 
-        {relatedCollections.length > 0 && (
-          <div className="mt-24">
-            <h2 className="font-heading text-2xl text-charcoal">You may also like</h2>
-            <div className="mt-8">
+      </div>
+      </div>
+
+      {relatedCollections.length > 0 ? (
+        <section className="border-t-2 border-gold/60 bg-clay">
+          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
+            <SectionHeading eyebrow="Goes with it" title="You may also like" />
+            <div className="mt-6">
               <CollectionGrid collections={relatedCollections} />
             </div>
           </div>
-        )}
-      </div>
+        </section>
+      ) : null}
 
       <CtaSection
         title="Have a question before you enquire?"

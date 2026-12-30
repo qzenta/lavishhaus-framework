@@ -11,7 +11,7 @@ export function CollectionGrid({ collections }: { collections: Collection[] }) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
       {collections.map((collection) => (
         <CollectionCard key={collection.slug} collection={collection} />
       ))}
