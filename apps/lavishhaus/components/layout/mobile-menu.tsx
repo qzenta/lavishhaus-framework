@@ -33,7 +33,7 @@ export function MobileMenu({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="w-full max-w-sm bg-ivory"
+        className="w-full max-w-sm overflow-y-auto bg-linen"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           returnFocusTo.current?.focus();
@@ -42,20 +42,20 @@ export function MobileMenu({
         <SheetHeader>
           <SheetTitle>
             <Image
-              src="/images/logo.png"
+              src="/images/logo-dark.png"
               alt={siteConfig.name}
-              width={104}
-              height={44}
-              className="h-11 w-auto"
+              width={139}
+              height={56}
+              className="h-14 w-auto"
             />
           </SheetTitle>
         </SheetHeader>
-        <nav className="flex flex-col gap-1 px-4">
+        <nav className="flex flex-col gap-0.5 px-4 pb-8">
           {beforeCollections.map((link) => (
             <SheetClose asChild key={link.href}>
               <Link
                 href={link.href}
-                className="rounded-md px-2 py-2 font-medium text-charcoal hover:bg-sand"
+                className="px-2 py-2.5 font-medium text-charcoal hover:bg-sand"
               >
                 {link.label}
               </Link>
@@ -64,22 +64,24 @@ export function MobileMenu({
           <p className="mt-2 mb-1 text-xs tracking-wide text-muted-foreground uppercase">
             {collectionsLabel}
           </p>
-          {collectionCategories.map((category) => (
-            <SheetClose asChild key={category.slug}>
-              <Link
-                href={`/collections/${category.slug}`}
-                className="rounded-md px-2 py-2 text-charcoal hover:bg-sand"
-              >
-                {category.label}
-              </Link>
-            </SheetClose>
-          ))}
+          <div className="grid grid-cols-2 gap-2">
+            {collectionCategories.map((category) => (
+              <SheetClose asChild key={category.slug}>
+                <Link
+                  href={`/collections/${category.slug}`}
+                  className="border-l-2 border-gold bg-card px-3 py-3 text-sm text-charcoal hover:bg-sand"
+                >
+                  {category.label}
+                </Link>
+              </SheetClose>
+            ))}
+          </div>
           <div className="my-3 h-px bg-border" />
           {afterCollections.map((link) => (
             <SheetClose asChild key={link.href}>
               <Link
                 href={link.href}
-                className="rounded-md px-2 py-2 font-medium text-charcoal hover:bg-sand"
+                className="px-2 py-2.5 font-medium text-charcoal hover:bg-sand"
               >
                 {link.label}
               </Link>
@@ -89,7 +91,7 @@ export function MobileMenu({
           <SheetClose asChild>
             <Button
               asChild
-              className="bg-charcoal text-ivory hover:bg-warm-black rounded-none"
+              className="h-12 rounded-none bg-charcoal text-ivory hover:bg-warm-black"
             >
               <Link href="/quote">Request a Quote</Link>
             </Button>

@@ -47,7 +47,7 @@ export function GalleryLightbox({
       }}
       aria-label={`View larger: ${image.alt}`}
       className={cn(
-        "group relative overflow-hidden bg-sand focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:outline-none",
+        "group relative overflow-hidden bg-clay focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:outline-none",
         className
       )}
     >
@@ -58,6 +58,7 @@ export function GalleryLightbox({
         placeholder={image.blurDataURL ? "blur" : "empty"}
         blurDataURL={image.blurDataURL}
         sizes={thumbSizes}
+        style={{ objectPosition: image.position }}
         className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
     </button>
@@ -77,7 +78,7 @@ export function GalleryLightbox({
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {images.map((image, index) =>
-            thumb(image, index, "aspect-square", sizes ?? "(min-width: 640px) 33vw, 50vw")
+            thumb(image, index, index === 0 && images.length % 2 === 1 ? "col-span-2 aspect-4/3 sm:col-span-1 sm:aspect-square" : "aspect-square", sizes ?? "(min-width: 640px) 33vw, 50vw")
           )}
         </div>
       )}

@@ -1,44 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { getCategoryBySlug } from "@/content/categories";
 import type { Collection } from "@/types/catalog";
 
+/** Side by side on phones, stacked from sm up. */
 export function CollectionCard({ collection }: { collection: Collection }) {
-  const category = getCategoryBySlug(collection.categorySlug);
+  const count = collection.products.length;
 
   return (
     <Link
       href={`/collections/${collection.categorySlug}/${collection.slug}`}
-      className="group flex flex-col"
+      className="group grid h-full grid-cols-[42%_1fr] bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:flex sm:flex-col"
     >
-      <div className="relative aspect-4/5 overflow-hidden bg-sand">
+      <div className="relative min-h-44 overflow-hidden bg-clay sm:aspect-4/3">
         <Image
           src={collection.heroImage.src}
           alt={collection.heroImage.alt}
           fill
           placeholder={collection.heroImage.blurDataURL ? "blur" : "empty"}
           blurDataURL={collection.heroImage.blurDataURL}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 42vw"
+          style={{ objectPosition: collection.heroImage.position }}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        {category ? (
-          <Badge className="absolute top-3 left-3 rounded-none border-none bg-ivory/90 text-charcoal">
-            {category.name}
-          </Badge>
-        ) : null}
       </div>
-      <div className="mt-4">
-        <h3 className="font-heading text-xl text-charcoal group-hover:text-walnut">
+      <div className="flex flex-col border-l-2 border-gold p-4 sm:flex-1 sm:border-t-2 sm:border-l-0 sm:p-5">
+        <h3 className="font-heading text-xl leading-snug text-charcoal group-hover:text-walnut">
           {collection.name}
         </h3>
-        <p className="mt-1 text-sm text-muted-foreground">{collection.tagline}</p>
-        {collection.products.length > 0 ? (
-          <p className="mt-2 text-xs tracking-wide text-muted-foreground uppercase">
-            {collection.products.length} {collection.products.length === 1 ? "piece" : "pieces"}
-          </p>
-        ) : null}
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{collection.tagline}</p>
+        <span className="mt-auto flex items-center gap-1.5 pt-3 text-sm font-medium text-walnut">
+          {count > 0 ? `${count} ${count === 1 ? "piece" : "pieces"}` : "See the work"}
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </span>
       </div>
     </Link>
   );

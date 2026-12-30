@@ -34,8 +34,8 @@ import { quoteRequestSchema, type QuoteRequestValues } from "@/types/forms";
 const spaceTypes = ["Residential", "Commercial", "Hospitality", "Other"];
 const budgetRanges = [
   "Under R50,000",
-  "R50,000 – R150,000",
-  "R150,000 – R350,000",
+  "R50,000 to R150,000",
+  "R150,000 to R350,000",
   "R350,000+",
   "Not sure yet",
 ];
@@ -95,7 +95,7 @@ export function QuoteForm({
         ref={(el) => el?.focus()}
         tabIndex={-1}
         role="status"
-        className="flex flex-col items-center gap-4 border border-border bg-card p-10 text-center outline-none"
+        className="flex flex-col items-center gap-4 border-t-2 border-gold bg-ivory p-8 text-center outline-none"
       >
         <CheckCircle2 className="size-10 text-walnut" aria-hidden="true" />
         <h2 className="font-heading text-2xl text-charcoal">Request received</h2>
@@ -117,9 +117,9 @@ export function QuoteForm({
           Enquiring about: <strong className="font-medium">{piece}</strong>
         </p>
       ) : null}
-      <form onSubmit={form.handleSubmit(onSubmit)} className="relative space-y-6" noValidate>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="relative space-y-5" noValidate>
         <HoneypotField value={honeypot} onChange={setHoneypot} />
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="fullName"
@@ -148,7 +148,7 @@ export function QuoteForm({
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="phone"
@@ -188,7 +188,7 @@ export function QuoteForm({
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <FormField
             control={form.control}
             name="spaceType"
@@ -248,7 +248,7 @@ export function QuoteForm({
               <FormControl>
                 <Textarea
                   rows={5}
-                  placeholder="Dimensions, timeline, finish preferences — anything that helps us quote accurately."
+                  placeholder="Sizes, colours, finishes and when you need it. Anything that helps us quote accurately."
                   {...field}
                 />
               </FormControl>
@@ -267,7 +267,7 @@ export function QuoteForm({
                   type="checkbox"
                   checked={field.value === true}
                   onChange={(e) => field.onChange(e.target.checked)}
-                  className="mt-0.5 size-4 accent-gold"
+                  className="mt-0.5 size-5 shrink-0 accent-walnut"
                 />
                 I&apos;m happy for Lavish Haus to contact me about this request.
               </label>
@@ -290,7 +290,7 @@ export function QuoteForm({
           type="submit"
           size="lg"
           disabled={form.formState.isSubmitting}
-          className="w-full rounded-none bg-charcoal py-6 text-ivory hover:bg-warm-black sm:w-auto"
+          className="w-full h-12 rounded-none bg-charcoal px-8 text-ivory hover:bg-warm-black sm:w-auto"
         >
           {form.formState.isSubmitting ? "Sending..." : "Request a Quote"}
         </Button>

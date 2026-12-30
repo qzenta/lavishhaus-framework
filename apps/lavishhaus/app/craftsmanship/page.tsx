@@ -5,10 +5,12 @@ import { MessageSquare, PencilRuler, Ruler, Truck } from "lucide-react";
 import { Hero } from "@/components/shared/hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { CtaSection } from "@/components/shared/cta-section";
+import { StyleTile } from "@/components/shared/style-tile";
+import { upholsteryStyles } from "@/content/upholstery";
 import { catalogImage } from "@/lib/catalog-image";
 
 export const metadata: Metadata = {
-  title: "Craftsmanship — Our Process",
+  title: "Craftsmanship: Our Process",
   description:
     "How a Lavish Haus piece goes from enquiry to delivery: consultation, specification, manufacture by MicWood Furnitures, and placement.",
   alternates: { canonical: "/craftsmanship" },
@@ -29,7 +31,7 @@ const processStages = [
     step: "02",
     title: "Specification",
     description:
-      "We agree the piece with you — size, shape, covering and finish — and confirm it in a written quote before anything is made.",
+      "We agree the size, shape, covering and finish with you, and confirm it in a written quote before anything is made.",
   },
   {
     icon: Ruler,
@@ -46,97 +48,91 @@ const processStages = [
   },
 ];
 
-// Details visible in the client's own photographs.
-const details = [
-  {
-    name: "Tailored upholstery",
-    description: "Button-tufted, diamond-tufted and channelled upholstery on headboards and chairs.",
-    image: catalogImage("dining-chairs-tufted", "Button-tufted upholstered dining chairs in the workshop"),
-  },
-  {
-    name: "Panelled headboard walls",
-    description: "Headboards that run the full width of the wall, from faceted panels to horizontal channels.",
-    image: catalogImage("bed-faceted-03", "Beige faceted-panel headboard spanning the wall behind a bed"),
-  },
-  {
-    name: "Fluted and gloss finishes",
-    description: "Fluted fronts and pedestals with gloss tops on consoles, coffee tables and dining tables.",
-    image: catalogImage("coffee-tables-pebble", "Black gloss coffee tables on fluted pedestal bases"),
-  },
-];
+const flutedImage = catalogImage(
+  "coffee-tables-pebble",
+  "Black gloss coffee tables on fluted pedestal bases"
+);
 
 export default function CraftsmanshipPage() {
   return (
     <>
       <Hero
-        size="compact"
         eyebrow="Our process"
         title="Made to your specification"
-        description="From the first conversation to placement in your home — how a Lavish Haus piece comes together."
+        description="From the first conversation to placement in your home: how a Lavish Haus piece comes together."
         image={catalogImage("bed-grey-channel-mirror", "Grey channel-tufted headboard between mirrored slat panels with a bolster bench")}
+        breadcrumbs={[{ name: "Craftsmanship", href: "/craftsmanship" }]}
       />
 
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-24">
-        <SectionHeading
-          eyebrow="From brief to delivery"
-          title="How your piece comes to life"
-          align="center"
-          className="mx-auto"
-        />
-        <ol className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-2">
-          {processStages.map((stage) => (
-            <li key={stage.step} className="flex gap-5">
-              <div className="flex size-14 shrink-0 items-center justify-center border border-walnut/30 bg-sand/40">
-                <stage.icon className="size-6 text-walnut" strokeWidth={1.5} aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold tracking-widest text-walnut uppercase">
-                  Step {stage.step}
-                </p>
-                <h3 className="mt-1 font-heading text-xl text-charcoal">{stage.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {stage.description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <section className="bg-sand">
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-16">
+          <SectionHeading eyebrow="From brief to delivery" title="How your piece comes to life" />
+          <ol className="mt-6 grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {processStages.map((stage) => (
+              <li key={stage.step} className="flex gap-4 border-l-2 border-gold bg-card p-5 lg:flex-col lg:border-t-2 lg:border-l-0 lg:p-6">
+                <div className="flex size-12 shrink-0 items-center justify-center bg-cocoa">
+                  <stage.icon className="size-6 text-gold-muted" strokeWidth={1.5} aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold tracking-widest text-walnut uppercase">
+                    Step {stage.step}
+                  </p>
+                  <h3 className="mt-0.5 font-heading text-xl text-charcoal">{stage.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {stage.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section className="bg-sand/50">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-24">
+      <section className="tufted border-t-2 border-gold/60 bg-cocoa">
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-16">
           <SectionHeading
+            tone="dark"
             eyebrow="In the detail"
-            title="What sets the pieces apart"
-            description="A few of the details you'll see across the range."
+            title="The patterns, close up"
+            description="Upholstery and finishes you'll see across the range, each cut from a photo of a real piece."
           />
-          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {details.map((detail) => (
-              <div key={detail.name}>
-                <div className="relative aspect-4/5 overflow-hidden bg-sand">
-                  <Image
-                    src={detail.image.src}
-                    alt={detail.image.alt}
-                    fill
-                    placeholder="blur"
-                    blurDataURL={detail.image.blurDataURL}
-                    className="object-cover"
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                  />
-                </div>
-                <h3 className="mt-4 font-heading text-lg text-charcoal">{detail.name}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {detail.description}
-                </p>
-              </div>
+          <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 lg:grid-cols-5">
+            {upholsteryStyles.map((style) => (
+              <li key={style.slug}>
+                <StyleTile style={style} />
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-warm-black lg:grid lg:grid-cols-2">
+        <div className="relative aspect-4/3 overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[420px]">
+          <Image
+            src={flutedImage.src}
+            alt={flutedImage.alt}
+            fill
+            placeholder="blur"
+            blurDataURL={flutedImage.blurDataURL}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            style={{ objectPosition: flutedImage.position }}
+            className="object-cover"
+          />
+        </div>
+        <div className="fluted flex items-center border-t-2 border-gold/60 px-5 py-9 sm:px-6 lg:border-t-0 lg:px-14">
+          <SectionHeading
+            tone="dark"
+            eyebrow="Tables and consoles"
+            title="Fluted and gloss finishes"
+            description="Fluted fronts and pedestals with gloss tops on consoles, coffee tables and dining tables."
+          />
         </div>
       </section>
 
       <CtaSection
         title="Have something specific in mind?"
         description="Share a photo, a sketch or your measurements and we'll talk you through the options."
+        image={catalogImage("bed-cognac-panel", "")}
         primaryCta={{ label: "Start a Custom Enquiry", href: "/quote?collection=bespoke-commissions" }}
         secondaryCta={{ label: "Browse Collections", href: "/collections" }}
       />

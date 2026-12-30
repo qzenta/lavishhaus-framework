@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import Script from "next/script";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   getConsentSnapshot,
   getServerConsentSnapshot,
@@ -32,18 +33,37 @@ export function ConsentedAnalytics() {
   );
 }
 
-/** Non-modal banner; shown until the visitor accepts or declines. */
+/**
+ * Non-modal banner; shown until the visitor accepts or declines. On phones it
+ * waits for the first scroll, so it doesn't cover the opening buttons. Nothing
+ * is loaded in the meantime.
+ */
 export function ConsentBanner() {
-  if (useConsent() !== null) return null;
+  const consent = useConsent();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > 160) setScrolled(true);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (consent !== null) return null;
   return (
     <section
       aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-ivory/15 bg-warm-black text-ivory shadow-[0_-8px_24px_rgba(0,0,0,0.25)]"
+      className={cn(
+        "fixed inset-x-0 bottom-0 z-[60] border-t border-gold/60 bg-warm-black text-ivory shadow-[0_-8px_24px_rgba(0,0,0,0.25)]",
+        !scrolled && "max-sm:hidden"
+      )}
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <p className="max-w-2xl text-sm leading-relaxed text-ivory/85">
-          We&apos;d like to use Microsoft Clarity analytics cookies to see how the site is used.
-          Nothing is loaded unless you accept.{" "}
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
+        <p className="max-w-3xl text-xs leading-relaxed text-ivory/85 sm:text-sm">
+          May we use Microsoft Clarity cookies to see how the site is used? Nothing loads unless
+          you accept.{" "}
           <Link
             href="/privacy#analytics"
             className="text-gold-muted underline underline-offset-4 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
@@ -55,14 +75,14 @@ export function ConsentBanner() {
           <Button
             type="button"
             variant="outline"
-            className="flex-1 rounded-none border-ivory/50 bg-transparent text-ivory hover:bg-ivory/10 hover:text-ivory focus-visible:ring-ivory sm:flex-none"
+            className="h-10 flex-1 rounded-none border-ivory/50 bg-transparent text-ivory hover:bg-ivory/10 hover:text-ivory focus-visible:ring-ivory sm:flex-none"
             onClick={() => writeConsent("denied")}
           >
             Decline
           </Button>
           <Button
             type="button"
-            className="flex-1 rounded-none bg-gold text-warm-black hover:bg-gold-muted focus-visible:ring-ivory sm:flex-none"
+            className="h-10 flex-1 rounded-none bg-gold text-warm-black hover:bg-gold-muted focus-visible:ring-ivory sm:flex-none"
             onClick={() => writeConsent("granted")}
           >
             Accept

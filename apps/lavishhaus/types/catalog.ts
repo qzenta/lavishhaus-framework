@@ -4,6 +4,8 @@ export interface CatalogImage {
   width: number;
   height: number;
   blurDataURL?: string;
+  /** CSS object-position that keeps the furniture in frame when the photo is cropped. */
+  position?: string;
 }
 
 export interface Material {

@@ -26,12 +26,20 @@ async function session({ blockStorage = false } = {}) {
   return { context, page, clarity, errors };
 }
 const banner = (page) => page.getByRole("region", { name: "Cookie consent" });
-const settle = (page) => page.waitForLoadState("networkidle").then(() => page.waitForTimeout(800));
+const load = (page) => page.waitForLoadState("networkidle").then(() => page.waitForTimeout(800));
+// On phones the banner waits for the first scroll, so every settled page has been scrolled a little.
+const settle = async (page) => {
+  await load(page);
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: "instant" }));
+  await page.waitForTimeout(200);
+};
 
 // 1. First visit: banner, no Clarity; keyboard reachable; Decline remembered.
 {
   const { context, page, clarity, errors } = await session();
-  await page.goto(base + "/"); await settle(page);
+  await page.goto(base + "/"); await load(page);
+  check("banner doesn't cover the opening screen on a phone", !(await banner(page).isVisible()));
+  await settle(page);
   check("first visit shows banner", await banner(page).isVisible());
   check("no Clarity request before a choice", clarity.length === 0, `${clarity.length} requests`);
   let reached = null;

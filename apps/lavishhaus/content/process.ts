@@ -11,7 +11,7 @@ export const processSteps: ProcessStep[] = [
   {
     step: 2,
     title: "Request a Quote",
-    description: "Tell us the pieces, sizes and finishes you have in mind — online, by phone or on WhatsApp.",
+    description: "Tell us the pieces, sizes and finishes you have in mind: online, by phone or on WhatsApp.",
   },
   {
     step: 3,
