@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Ruler } from "lucide-react";
 
 import { HeroSlider, type HeroSlide } from "@/components/shared/hero-slider";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -172,6 +172,19 @@ export default function HomePage() {
           <div className="mt-7 lg:mt-10">
             <ProcessTimeline steps={processSteps} />
           </div>
+          <Link
+            href="/room-planner"
+            className="group mt-8 flex items-center gap-4 border-l-4 border-gold bg-gold/15 p-4 text-ivory hover:bg-gold/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:p-6"
+          >
+            <Ruler className="size-8 shrink-0 text-gold" strokeWidth={1.5} aria-hidden="true" />
+            <span className="flex-1">
+              <span className="block font-heading text-xl">Will it fit your room?</span>
+              <span className="mt-1 block text-sm leading-relaxed text-ivory/85">
+                Type in your measurements and see the walking space drawn to scale.
+              </span>
+            </span>
+            <ArrowRight className="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

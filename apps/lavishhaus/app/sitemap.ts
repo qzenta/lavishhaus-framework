@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/collections",
     "/build-your-piece",
+    "/room-planner",
     "/craftsmanship",
     "/showroom",
     "/faqs",

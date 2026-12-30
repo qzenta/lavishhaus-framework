@@ -22,6 +22,7 @@ import {
   pieceQuoteHref,
 } from "@/content/collections";
 import { getQuoteNotes } from "@/content/quote-notes";
+import { plannerHref } from "@/content/room-planner";
 import { upholsteryStyles } from "@/content/upholstery";
 import { siteConfig } from "@/config/site";
 import { telHref, whatsappHref } from "@/lib/contact-links";
@@ -156,7 +157,7 @@ export default async function PiecePage({ params }: { params: Params }) {
         <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
           <SectionHeading tone="dark" eyebrow="Before you ask" title="Get the right quote first time" />
           <div className="mt-6">
-            <QuoteNotes notes={getQuoteNotes(collection.slug)} />
+            <QuoteNotes notes={getQuoteNotes(collection.slug)} planner={plannerHref(collection.slug)} />
           </div>
         </div>
       </section>
